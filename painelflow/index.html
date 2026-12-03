@@ -55,7 +55,7 @@ h1 small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;bac
 .mn button{border:0;background:transparent;width:34px;height:34px;padding:0;border-radius:9px;color:var(--mu)}
 .mn button:hover{background:var(--cd);color:var(--tx)}
 .mo{font-family:var(--fc);font-weight:700;font-size:clamp(17px,1.35vw,28px);min-width:8.6ch;text-align:center}
-.mo::after{content:" 2026";color:var(--mu);font-weight:500}
+.mo::after{content:var(--ano," 2026");color:var(--mu);font-weight:500}
 .mn .mo{width:auto;height:auto;padding:.15rem .5rem;border-radius:9px;color:var(--tx);background:transparent;font-family:var(--fc);font-weight:700;font-size:clamp(17px,1.35vw,28px)}
 .mn .mo:hover{background:var(--cd)}
 body.pres .mn .mo{display:inline-flex;pointer-events:none}
@@ -72,6 +72,7 @@ body.pres .mn .mo{display:inline-flex;pointer-events:none}
 .who:empty{display:none}
 .fil{display:flex;align-items:center;gap:.35rem;padding:0 .2rem 0 .55rem;color:var(--mu);cursor:pointer}
 .fil select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:600;padding:.4rem .3rem;cursor:pointer}
+.fil.ano{padding-left:.4rem;border-left:1px solid var(--bd)}
 .fil select option{background:var(--cd);color:var(--tx)}
 .fil[data-cloud]::after{content:"";width:7px;height:7px;border-radius:50%;margin-right:.35rem;background:var(--na)}
 .fil[data-cloud=ok]::after{background:var(--ok)}
@@ -452,6 +453,10 @@ table.dtab{max-width:none}.dtab tr.cm td{background:color-mix(in srgb,var(--info
 <div id="toast" role="status"></div>
 <button id="px" title="Sair da apresentação (Esc)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Sair da apresentação</button>
 <script>
+/* Ano exibido: ?ano= na URL ou o ano atual (a partir de 2026). Cada ano tem dados próprios:
+   2026 usa "paineis/<filial>", os demais "paineis/<filial>-<ano>". */
+var ANO=(()=>{const q=+new URLSearchParams(location.search).get('ano'),a=Math.max(2026,new Date().getFullYear());return q>=2026&&q<=a+1?q:a})();
+document.documentElement.style.setProperty('--ano','" '+ANO+'"');
 function bootApp(BR){
 const SK=k=>BR.slug=='cuiaba'?k:k+'-'+BR.slug;
 const MF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],M=MF.map(s=>s.slice(0,3)),IX=[...Array(12).keys()];
@@ -484,7 +489,7 @@ const KEY=SK('kpi-v2'),CK=SK('kpi-cfg'),snap=()=>JSON.stringify(K.map(k=>({id:k.
 let cfg={title:'Daily Kaizen – Oficina '+BR.name,sub:'Painel de indicadores (KPIs)',hidden:[],order:[],logo:"",logoH:4,logoBg:0,areasOff:[],areaNomes:{}};
 function loadCfg(s){try{const o=JSON.parse(s);if(o){if(typeof o.title=='string')cfg.title=o.title;if(typeof o.sub=='string')cfg.sub=o.sub;if(Array.isArray(o.hidden))cfg.hidden=o.hidden;if(Array.isArray(o.order))cfg.order=o.order;if(typeof o.logo=="string")cfg.logo=o.logo;if(+o.logoH)cfg.logoH=+o.logoH;cfg.logoBg=o.logoBg?1:0;if(Array.isArray(o.areasOff))cfg.areasOff=o.areasOff;if(o.areaNomes&&typeof o.areaNomes=='object')cfg.areaNomes=o.areaNomes}}catch(e){}}
 const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
-const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.23 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT=cfg.title=='Daily Kaizen – Oficina '+BR.name?'Daily Kaizen – '+AN+' '+BR.name:cfg.title;document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
+const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.24 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT=cfg.title=='Daily Kaizen – Oficina '+BR.name?'Daily Kaizen – '+AN+' '+BR.name:cfg.title;document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
 const fixRev=()=>K.forEach(k=>{if(!k.t&&/fatur/i.test(k.n)&&k.u!="$")k.u="$"});
 function load(s){try{let o=JSON.parse(s);if(!Array.isArray(o)){if(o.cfg)loadCfg(JSON.stringify(o.cfg));o=o.k||[]}o.forEach(o=>{if(o.id=="czs")return;const k=K.find(z=>z.id==o.id);if(k){k.v=o.v;k.m=o.m;if(o.x)k.x=o.x;if(o.dd)k.dd=o.dd;if(o.z)k.z=o.z;if(o.b!=null)k.b=o.b;if(o.md)k.md=o.md;if(o.mo)k.mo=o.mo;if(o.sl)k.sl=1;if(o.n&&k.id=='fat')k.n=o.n}else if(o.n&&o.a)K.push({...o,v:o.v||P([]),m:o.m||P([])})});fixRev()}catch(e){}}
 let lastSave=null;const svTxt=()=>lastSave?'Salvo às '+lastSave.toLocaleTimeString('pt-BR'):'Salvamento automático';
@@ -515,12 +520,12 @@ const ensureSP=()=>AREAS.forEach(a=>['dsa','pir','cza','czc'].forEach(id=>spk(a[
 const AV=()=>{const v=AREAS.filter(a=>!(cfg.areasOff||[]).includes(a[0]));return v.length?v:AREAS},ANome=a=>(cfg.areaNomes||{})[a[0]]||a[1];
 let area='of';try{area=localStorage.getItem(SK('kpi-ar'))||'of'}catch(e){}if(!AV().some(a=>a[0]==area))area=AV()[0][0];
 const AK=()=>{const o=cfg.order||[],ix=k=>{const i=o.indexOf(k.id);return i<0?1e6:i};const rk=k=>!k.t?0:k.t=='cz'?2:1;return K.filter(k=>k.a==area).map((k,n)=>[k,n]).sort((a,b)=>ix(a[0])-ix(b[0])||rk(a[0])-rk(b[0])||a[1]-b[1]).map(a=>a[0])},vis=()=>AK().filter(k=>!cfg.hidden.includes(k.id)),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const last=a=>{const t0=new Date();if(t0.getFullYear()==2026)return t0.getMonth();let r=-1;K.filter(k=>k.a==a).forEach(k=>k.v.forEach((x,i)=>{if(x!=null&&i>r)r=i}));return r<0?new Date().getMonth():r};
+const last=a=>{const t0=new Date();if(t0.getFullYear()==ANO)return t0.getMonth();let r=-1;K.filter(k=>k.a==a).forEach(k=>k.v.forEach((x,i)=>{if(x!=null&&i>r)r=i}));return r<0?new Date().getMonth():r};
 let mode='m',cur=last(area),tab=(location.hash||'#painel').slice(1),sel=(AK()[0]||{}).id;
 const setArea=a=>{area=a;pg=0;try{localStorage.setItem(SK('kpi-ar'),a)}catch(e){}cur=last(a);sel=(AK()[0]||{}).id;render()};
 /* Mês atual sem valor mensal na planilha: o card mostra o acumulado do mês com os dias já lançados
    (percentuais e médias: média dos dias; quantidades: soma; saldo (ex.: pedidos acumulados): último dia; faturamento: acumulado ÷ meta do mês). */
-const d1=(k,i)=>{if(k.v[i]!=null||k.t)return null;const t=new Date();if(t.getFullYear()!=2026||t.getMonth()!=i)return null;
+const d1=(k,i)=>{if(k.v[i]!=null||k.t)return null;const t=new Date();if(t.getFullYear()!=ANO||t.getMonth()!=i)return null;
  const c0=cur;cur=i;try{const S=series(k,'d'),td=t.getDate()-1;let ld=-1;for(let d=0;d<=td;d++)if(S.V(d)!=null)ld=d;if(ld<0)return null;
   if(k.u=='$'){if(!k.m[i])return null;const v=S.V(ld);return{v,m:1,s:v>=1-1e-9?'ok':'bad',d:ld,lb:'Acumulado'}}
   const xs=dd(k,'v').slice(0,td+1).filter(x=>x!=null);if(!xs.length)return null;const sm=xs.reduce((a,b)=>a+b,0),soma=k.u=='i';
@@ -535,8 +540,8 @@ const nf=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2}),PC=k=>k.u=='%'||
 const pn=(s,th)=>{s=String(s==null?'':s).replace(/R\$|\s|%/g,'');if(!s)return null;const dots=(s.match(/\./g)||[]).length;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(dots>1||(th&&dots==1&&/^-?\d{1,3}\.\d{3}$/.test(s)))s=s.replace(/\./g,'');const x=Number(s);return isNaN(x)?null:x};
 const brl=x=>x==null||x===''?'':(+x).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const brc=x=>x==null?'—':Math.abs(x)>=1e6?'R$ '+(x/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':Math.abs(x)>=1e3?'R$ '+Math.round(x/1e3).toLocaleString('pt-BR')+' mil':'R$ '+brl(x);
-const isWd=(mo,i)=>{const w=new Date(2026,mo,i+1).getDay();return w>0&&w<6};
-const wdays=mo=>{let n=0;for(let i=0;i<new Date(2026,mo+1,0).getDate();i++)if(isWd(mo,i))n++;return n||1};
+const isWd=(mo,i)=>{const w=new Date(ANO,mo,i+1).getDay();return w>0&&w<6};
+const wdays=mo=>{let n=0;for(let i=0;i<new Date(ANO,mo+1,0).getDate();i++)if(isWd(mo,i))n++;return n||1};
 const mdAuto=(k,mo)=>k.m[mo]!=null?k.m[mo]/wdays(mo):null;
 const mdOf=(k,mo)=>(k.md||[])[mo]??mdAuto(k,mo);
 const dmOf=(k,mo,i)=>{const x=(((k.dd||{})[mo]||{}).m||[])[i];return x!=null?x:isWd(mo,i)?mdOf(k,mo):0};
@@ -545,24 +550,24 @@ const fp=(k,x)=>x==null?'—':PC(k)?(x*100).toFixed(1).replace('.',',')+'%':(k.u
 const gp=(k,d)=>(d>0?'+':'')+(PC(k)?(d*100).toFixed(1).replace('.',',')+' p.p.':(k.u=='min'?Math.round(d):nf(d))+(k.u=='min'?' min':''));
 const stv=(k,v,m)=>v==null?'na':m==null?'info':(k.b?v>=m:v<=m)?'ok':'bad',dd=(k,f)=>((k.dd||{})[cur]||{})[f]||[];
 function series(k,md){if(md!='d')return{n:12,lb:i=>M[i],cu:cur,V:i=>k.v[i]==null?null:dv(k,i),T:i=>{const m=k.m[i];return m==null?null:k.u=='$'?(m?1:null):m},S:i=>k.v[i]==null?'na':st(k,i)};
- const mm=k.u=='%'||k.u=='min'?k.m[cur]:null,nu=(()=>{let n=0;for(let d=1;d<=new Date(2026,cur+1,0).getDate();d++)if(new Date(2026,cur,d).getDay()!=0)n++;return n||1})(),
+ const mm=k.u=='%'||k.u=='min'?k.m[cur]:null,nu=(()=>{let n=0;for(let d=1;d<=new Date(ANO,cur+1,0).getDate();d++)if(new Date(ANO,cur,d).getDay()!=0)n++;return n||1})(),
  cm=(()=>{const a=dd(k,'v'),r=[];let l=-1;a.forEach((x,i)=>{if(x!=null)l=i});let c=0;for(let i=0;i<31;i++){if(a[i]!=null)c+=a[i];r[i]=i<=l?c:null}return r})(),
  mdi=i=>{const x=dd(k,'m')[i];return x!=null?x:(k.m[cur]!=null?k.m[cur]/nu:null)},
  V=i=>{if(k.u=='$'){const mt=k.m[cur];return cm[i]!=null&&mt?cm[i]/mt:null}const x=dd(k,'v')[i];if(x==null)return null;if(k.u=='$'){const mt=k.m[cur];return cm[i]!=null&&mt?cm[i]/mt:null}return x},
  T=i=>{if(k.u=='$'){const mt=k.m[cur];if(!mt)return null;let c=0;for(let j=0;j<=i;j++)c+=dmOf(k,cur,j)||0;return c/mt}const x=dd(k,'m')[i];return k.id=='pp'?150:x!=null?x:mm};
- return{n:new Date(2026,cur+1,0).getDate(),lb:i=>i+1,cu:(()=>{const t=new Date();return t.getFullYear()==2026&&t.getMonth()==cur?t.getDate()-1:-1})(),V,T,S:i=>k.u=='$'?(V(i)==null?'na':V(i)>=T(i)-1e-9?'ok':'bad'):stv(k,V(i),T(i))}}
+ return{n:new Date(ANO,cur+1,0).getDate(),lb:i=>i+1,cu:(()=>{const t=new Date();return t.getFullYear()==ANO&&t.getMonth()==cur?t.getDate()-1:-1})(),V,T,S:i=>k.u=='$'?(V(i)==null?'na':V(i)>=T(i)-1e-9?'ok':'bad'):stv(k,V(i),T(i))}}
 function chart(k,full,md){const s=series(k,md),R=[...Array(s.n).keys()],a=R.flatMap(i=>[s.V(i),s.T(i)]).filter(x=>x!=null);
  if(md=='d'&&!R.some(i=>s.V(i)!=null))return `<div class="ch d${full?' full':''}"><span class="mt">${k.u=='$'&&dd(k,'v').some(x=>x!=null)&&k.m[cur]==null?'Informe a meta de faturamento de '+MF[cur]+' em “Atualizar” para ver o acumulado.':'Sem dados diários em '+MF[cur]+'. Lance os dias em “Atualizar” ou importe a planilha deste mês.'}</span></div>`;
  const vs=R.map(i=>s.V(i)).filter(x=>x!=null),ts=R.map(i=>s.T(i)).filter(x=>x!=null),mx=Math.max((Math.max(...vs,0)||0)*(full?1.14:(md=='d'?1.6:1.45)),(Math.max(...ts,0)||0)/(full?.66:(md=='d'?.45:.5)))||1,ms=R.map(i=>s.T(i)).filter(x=>x!=null),cst=ms.length>1&&ms.every(x=>Math.abs(x-ms[0])<1e-9),li=md=='d'?R.filter(i=>s.V(i)!=null).pop():-1,
  fl=(k,v,pr)=>full||pr?(k.u=='min'?Math.round(v):fp(k,v)):PC(k)?Math.round(v*100)+'%':k.u=='min'?Math.round(v):Math.abs(v)>=1e3?(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:Math.abs(v)>=1e4?0:1})+'k':nf(Math.round(v*10)/10);
  return `<div class="ch${md=='d'?' d':''}${full?' full':''}${cst?' cst':''}">`+R.map(i=>{const v=s.V(i),m=s.T(i),h=v==null?0:Math.max(v/mx*100,1.5),
-  sun=md=='d'&&[0,6].includes(new Date(2026,cur,i+1).getDay()),
+  sun=md=='d'&&[0,6].includes(new Date(ANO,cur,i+1).getDay()),
   tt=(md=='d'?String(i+1).padStart(2,'0')+'/'+String(cur+1).padStart(2,'0'):MF[i])+(v!=null?' · '+fp(k,v):' · sem dado')+(m!=null?' · meta '+fp(k,m):''),
   lb=v!=null;
   return `<div class="col${i==s.cu?' cur':''}${sun?' sun':''}" title="${tt}"><div class="plot">${v!=null?`<div class="bar ${s.S(i)}" style="height:${h}%"></div>`:sun?'':'<div class="stub"></div>'}${m!=null?`<div class="tick" style="bottom:${m/mx*100}%"></div>`:''}${lb?`<div class="vv${i==s.cu?' cv':''}" style="bottom:calc(${h}% + 4px)">${fl(k,v,md!='d'&&i==s.cu)}</div>`:''}</div><div class="mlb">${s.lb(i)}</div></div>`}).join('')+'</div>'}
-function cap(k,md){return `<div class="cap"><span>${md=='d'?'Diário · '+MF[cur]+(k.u=='$'?' · acumulado vs. meta acumulada':''):'Mensal · 2026'}</span></div>`}
+function cap(k,md){return `<div class="cap"><span>${md=='d'?'Diário · '+MF[cur]+(k.u=='$'?' · acumulado vs. meta acumulada':''):'Mensal · '+ANO}</span></div>`}
 const PL={ok:'Na meta',bad:'Fora da meta',na:'Sem dado',info:'Sem meta'};
-const rit=k=>{if(k.u!='$')return '';const t0=new Date();if(t0.getFullYear()!=2026||t0.getMonth()!=cur)return '';const S=series(k,'d'),li=[...Array(S.n).keys()].filter(i=>S.V(i)!=null).pop();if(li==null)return '';const t=S.T(li),v=S.V(li);if(t==null)return '';return `<span class="chip ${v>=t-1e-9?'ok':'bad'}">Meta até ${li+1}/${String(cur+1).padStart(2,'0')}: ${fp(k,t)}</span>`};
+const rit=k=>{if(k.u!='$')return '';const t0=new Date();if(t0.getFullYear()!=ANO||t0.getMonth()!=cur)return '';const S=series(k,'d'),li=[...Array(S.n).keys()].filter(i=>S.V(i)!=null).pop();if(li==null)return '';const t=S.T(li),v=S.V(li);if(t==null)return '';return `<span class="chip ${v>=t-1e-9?'ok':'bad'}">Meta até ${li+1}/${String(cur+1).padStart(2,'0')}: ${fp(k,t)}</span>`};
 /* estatísticas do ano para os cards e o detalhe */
 const yAgg=k=>{const I=IX.filter(i=>k.v[i]!=null);if(!I.length)return null;if(k.u=='$'){const J=I.filter(i=>k.m[i]);if(!J.length)return null;const v=J.reduce((a,i)=>a+k.v[i],0),m=J.reduce((a,i)=>a+k.m[i],0);return{l:'Acumulado no ano',x:v/m,sub:'realizado ÷ meta acumulada'}}
  if(k.u=='i'){const v=I.reduce((a,i)=>a+k.v[i],0),J=I.filter(i=>k.m[i]!=null),m=J.reduce((a,i)=>a+k.m[i],0);return{l:'Total no ano',x:v,sub:J.length?'meta acumulada '+nf(m):I.length+' meses'}}
@@ -599,9 +604,9 @@ const EYB=k=>k.t=='dsa'||k.t=='pir'?'Segurança do trabalho':k.t=='cz'?(/ambient
 const hd=(k,s,tx)=>`<div class="ct"><div class="t">${EYB(k)?`<span class="eyb ${k.t=='cz'?'':'sf'}">${EYB(k)}</span>`:''}${k.n}</div><span class="pill ${s}">${tx}</span><button class="x" data-hide="${k.id}" title="Ocultar este KPI" aria-label="Ocultar ${k.n}">×</button></div>`;
 const dsaN=z=>{let n=+z.n||0;if(z.auto&&z.d){const a=new Date(z.d+'T12:00:00'),t=new Date();n+=Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5))}return n};
 const isoW=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-n+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7)};
-const mWeeks=m=>{const o=[];for(let i=1;i<=new Date(2026,m+1,0).getDate();i++){const w=isoW(new Date(2026,m,i));if(!o.includes(w))o.push(w)}return o};
-const wDaysC={},wDays=w=>wDaysC[w]||(wDaysC[w]=(()=>{const o=[];for(let m=0;m<12;m++)for(let i=1;i<=new Date(2026,m+1,0).getDate();i++){const d=new Date(2026,m,i);if(isoW(d)==w)o.push(d)}return o})());
-const dVal=(z,c,d)=>d.getFullYear()!=2026?null:((((z.d||{})[d.getMonth()]||[])[c])||[])[d.getDate()-1]??null;
+const mWeeks=m=>{const o=[];for(let i=1;i<=new Date(ANO,m+1,0).getDate();i++){const w=isoW(new Date(ANO,m,i));if(!o.includes(w))o.push(w)}return o};
+const wDaysC={},wDays=w=>wDaysC[w]||(wDaysC[w]=(()=>{const o=[];for(let m=0;m<12;m++)for(let i=1;i<=new Date(ANO,m+1,0).getDate();i++){const d=new Date(ANO,m,i);if(isoW(d)==w)o.push(d)}return o})());
+const dVal=(z,c,d)=>d.getFullYear()!=ANO?null:((((z.d||{})[d.getMonth()]||[])[c])||[])[d.getDate()-1]??null;
 const pDays=(z,m)=>((z.d||{})[m]||[]).some(r=>(r||[]).some(x=>x!=null));
 const hasD=(z,ds)=>ds.some(d=>PYR.some((_,cc)=>dVal(z,cc,d)!=null));
 /* semana: vale o total da planilha (W); se o analista lançar dias daquela semana no painel, vale a soma dos dias */
@@ -616,19 +621,19 @@ pir(k){const z=k.z,Y=r=>z.r[r].reduce((a,b)=>a+(b||0),0),mv=r=>z.r[r][cur],has=z
  H=248,y=i=>6+i*(H/6),hw=yy=>(yy-6)/H*140+4,
  svg=PYR.map((p,i)=>{const y1=y(i),y2=y(i+1),pt=[[150-hw(y1),y1],[150+hw(y1),y1],[150+hw(y2),y2],[150-hw(y2),y2]].map(a=>a.map(n=>n.toFixed(1)).join(',')).join(' ');
   return `<polygon points="${pt}" fill="${p[1]}" stroke="var(--cd)" stroke-width="2.5"/><text x="150" y="${(y1+y2)/2+8}" text-anchor="middle" font-size="${i==0?17:22}" font-weight="800" fill="${p[2]}">${mv(i)==null?'—':mv(i)}</text>`}).join(''),
- t0=new Date(),now=t0.getFullYear()==2026&&t0.getMonth()==cur,ref=now?t0:new Date(2026,cur+1,0),s0=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate()-((ref.getDay()+6)%7)),
+ t0=new Date(),now=t0.getFullYear()==ANO&&t0.getMonth()==cur,ref=now?t0:new Date(ANO,cur+1,0),s0=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate()-((ref.getDay()+6)%7)),
  D7=[...Array(7).keys()].map(j=>new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+j)),WK=mWeeks(cur),cw=isoW(ref),same=(a,b)=>a.toDateString()==b.toDateString(),
  cel=(x,c,g)=>`<td class="${g?'gs':''}${x?(c<2?' hot':' nz'):''}">${x==null?'·':x}</td>`;
- return `<div class="c w2 ${s}">${hd(k,s,!has?'Sem dado':bad?'Acidente no mês':'Sem acidentes')}<div class="cap"><span>${MF[cur]} · 2026 · semana de ${d2(D7[0])} a ${d2(D7[6])}</span></div><div class="pyr"><svg viewBox="0 0 300 258" preserveAspectRatio="xMidYMid meet">${svg}</svg><div class="pt"><table><colgroup><col class="lbl"></colgroup><thead><tr class="g"><th></th><th colspan="7" class="gs">Dias da semana</th><th colspan="${WK.length}" class="gs">Semanas de ${MF[cur].toLowerCase()}</th><th colspan="3" class="gs">Fechamento</th></tr>
+ return `<div class="c w2 ${s}">${hd(k,s,!has?'Sem dado':bad?'Acidente no mês':'Sem acidentes')}<div class="cap"><span>${MF[cur]} · ${ANO} · semana de ${d2(D7[0])} a ${d2(D7[6])}</span></div><div class="pyr"><svg viewBox="0 0 300 258" preserveAspectRatio="xMidYMid meet">${svg}</svg><div class="pt"><table><colgroup><col class="lbl"></colgroup><thead><tr class="g"><th></th><th colspan="7" class="gs">Dias da semana</th><th colspan="${WK.length}" class="gs">Semanas de ${MF[cur].toLowerCase()}</th><th colspan="3" class="gs">Fechamento</th></tr>
  <tr><th></th>${D7.map((d,j)=>`<th class="${j==0?'gs':''}${now&&same(d,t0)?' tdy':''}">${WD3[d.getDay()]}<small>${d2(d)}</small></th>`).join('')}${WK.map((w,j)=>`<th class="${j==0?'gs':''}${w==cw?' tdy':''}">W${w}</th>`).join('')}<th class="gs">Mês</th><th>Ano</th><th>Ano ant.</th></tr></thead>
  <tbody>${PYR.map((p,c)=>`<tr><th title="${p[0]}"><i style="background:${p[1]}"></i>${p[0]}</th>${D7.map((d,j)=>cel(dVal(z,c,d),c,j==0)).join('')}${WK.map((w,j)=>cel(wVal(z,c,w),c,j==0)).join('')}${cel(mv(c),c,1)}${cel(Y(c),c)}${cel(z.p[c],c)}</tr>`).join('')}</tbody></table></div></div></div>`},
-cz(k){const S=k.z.s,t=new Date(),ty=t.getFullYear()==2026,c=[0,0,0,0],zc=[0,0,0,0],zz=S[cur]||[];
- for(let m=0;m<12;m++){const n=new Date(2026,m+1,0).getDate();for(let i=0;i<n;i++)c[(S[m]||[])[i]||0]++}
- for(let i=0;i<new Date(2026,cur+1,0).getDate();i++)zc[zz[i]||0]++;
+cz(k){const S=k.z.s,t=new Date(),ty=t.getFullYear()==ANO,c=[0,0,0,0],zc=[0,0,0,0],zz=S[cur]||[];
+ for(let m=0;m<12;m++){const n=new Date(ANO,m+1,0).getDate();for(let i=0;i<n;i++)c[(S[m]||[])[i]||0]++}
+ for(let i=0;i<new Date(ANO,cur+1,0).getDate();i++)zc[zz[i]||0]++;
  const f=zc[1]+zc[2]+zc[3],s=!f?'na':zc[3]?'bad':zc[2]?'info':'ok',tx=!f?'Sem dado em '+M[cur]:zc[3]?zc[3]+' não conforme em '+M[cur]:zc[2]?'Necessita melhoria em '+M[cur]:'Conforme em '+M[cur],
- mm=m=>{const z=S[m]||[],nd=new Date(2026,m+1,0).getDate(),off=new Date(2026,m,1).getDay(),td=ty&&t.getMonth()==m?t.getDate():0;
+ mm=m=>{const z=S[m]||[],nd=new Date(ANO,m+1,0).getDate(),off=new Date(ANO,m,1).getDay(),td=ty&&t.getMonth()==m?t.getDate():0;
   return `<div class="mm${m==cur?' cur':''}"><b>${MF[m]}</b><div class="g">${'DSTQQSS'.split('').map(x=>`<u>${x}</u>`).join('')}${'<i></i>'.repeat(off)}${[...Array(nd).keys()].map(i=>`<i class="dy s${z[i]||0}${i+1==td?' td':''}" data-cz="${k.id}" data-m="${m}" data-d="${i}" title="${i+1} de ${MF[m]} · clique para alternar">${i+1}</i>`).join('')}</div></div>`};
- return `<div class="c w6 ${s}">${hd(k,s,tx)}<div class="cap"><span>Ano 2026 · clique no dia para marcar</span><em>${c[1]+c[2]+c[3]?'<b>'+c[1]+'</b> conformes no ano':'sem dados no ano'}</em></div><div class="cy">${IX.map(mm).join('')}</div><div class="lgz"><span><i class="s1"></i>Conforme ${c[1]}</span><span><i class="s2"></i>Necessita melhoria ${c[2]}</span><span><i class="s3"></i>Não conforme ${c[3]}</span></div></div>`}};
+ return `<div class="c w6 ${s}">${hd(k,s,tx)}<div class="cap"><span>Ano ${ANO} · clique no dia para marcar</span><em>${c[1]+c[2]+c[3]?'<b>'+c[1]+'</b> conformes no ano':'sem dados no ano'}</em></div><div class="cy">${IX.map(mm).join('')}</div><div class="lgz"><span><i class="s1"></i>Conforme ${c[1]}</span><span><i class="s2"></i>Necessita melhoria ${c[2]}</span><span><i class="s3"></i>Não conforme ${c[3]}</span></div></div>`}};
 const card=k=>(k.t?SP[k.t](k):card0(k)).replace('<div class="c ',`<div draggable="true" data-id="${k.id}" class="c `);
 /* ===== v3 · central de atualização: seções separadas (Importar · Indicadores · Segurança · Cruzes · Backup) ===== */
 const IC={up:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>',
@@ -644,8 +649,8 @@ const nb=(at,on,ico,nm,sm,cl)=>`<button ${at} class="${on?'on':''}${cl?' '+cl:''
 const uHd=(crumb,title,desc,extra,ac)=>`<div class="uhd"${ac?` style="--ac:${ac}"`:''}><div class="uhm"><span class="crumb">${crumb}</span><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}${extra||''}</div><span class="svst" id="svst">${svTxt()}</span></div>`;
 const ph=(n,t,sub)=>`<div class="ph">${n?`<span class="sn">${n}</span>`:''}<div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
 const pad2=n=>String(n).padStart(2,'0');
-const pDaily=Q=>{const z=Q.z,m=cur,N=new Date(2026,m+1,0).getDate(),rowD=c=>(((z.d||{})[m]||[])[c])||[],L=[];
- for(let i=0;i<N;i++){const d=new Date(2026,m,i+1);L.push({i,d});if(d.getDay()==0||i==N-1)L.push({w:isoW(d)})}
+const pDaily=Q=>{const z=Q.z,m=cur,N=new Date(ANO,m+1,0).getDate(),rowD=c=>(((z.d||{})[m]||[])[c])||[],L=[];
+ for(let i=0;i<N;i++){const d=new Date(ANO,m,i+1);L.push({i,d});if(d.getDay()==0||i==N-1)L.push({w:isoW(d)})}
  return `<div class="pan">${ph(2,'Pirâmide de Segurança · lançamento diário','Lance as ocorrências de cada dia. O total de cada semana (W) e o fechamento do mês são somados sozinhos; o ano soma os meses.')}<div class="row"><label class="fl" style="max-width:260px">Mês de referência<select id="pmes">${MF.map((x,i)=>`<option value="${i}" ${i==m?'selected':''}>${x}</option>`).join('')}</select></label></div>
  <div class="tw"><table class="wide ptab"><tr><th>Ocorrência</th>${L.map(o=>o.w!=null?`<th class="wk">W${o.w}</th>`:`<th class="${[0,6].includes(o.d.getDay())?'we':''}">${o.i+1}<small>${'DSTQQSS'[o.d.getDay()]}</small></th>`).join('')}<th class="wk">Mês</th></tr>
  ${PYR.map((p,c)=>`<tr><td class="pc"><i style="background:${p[1]}"></i>${p[0]}</td>${L.map(o=>o.w!=null?`<td class="wk" id="pw-${c}-${o.w}">${wVal(z,c,o.w)??''}</td>`:`<td class="${[0,6].includes(o.d.getDay())?'we':''}"><input data-pd="${c}:${o.i}" inputmode="numeric" aria-label="${p[0]} dia ${o.i+1}" value="${rowD(c)[o.i]??''}"></td>`).join('')}<td class="wk" id="pm-${c}">${z.r[c][m]??''}</td></tr>`).join('')}</table></div></div>`};
@@ -686,7 +691,7 @@ function uKpi(k,AN){const $=k.u=='$',s=st(k,cur),v=dv(k,cur),m=dm(k,cur),hid=cfg
  return uHd('Atualizar · '+AN+' · Indicadores de desempenho',esc(k.n),'',bd,'var(--'+s+')')+
  `<div class="utl"><div class="ut ${s}"><span>Realizado · ${MF[cur]}</span><b>${fp(k,v)}</b><em>${$?'da meta do mês':PL[s]}</em></div>
  <div class="ut mt3"><span>Meta · ${MF[cur]}</span><b>${fp(k,m)}</b><em>${$?'meta do mês inteiro':k.b?'atingir ou superar':'ficar abaixo ou igual'}</em></div>
- <div class="ut info"><span>Meses preenchidos</span><b>${nFill(k)}<small> /12</small></b><em>em 2026</em></div>
+ <div class="ut info"><span>Meses preenchidos</span><b>${nFill(k)}<small> /12</small></b><em>em ${ANO}</em></div>
  <div class="ut ${W.length?(okn/W.length>=.5?'ok':'bad'):'na'}"><span>Meses na meta</span><b>${okn}<small> /${W.length}</small></b><em>${W.length?Math.round(okn/W.length*100)+'% dos meses com meta':'sem meses com meta'}</em></div></div>
  <div class="ucols"><div class="pan">${ph(1,'Valores mensais',k.u=='%'?'Digite em % (ex.: 93,5).':$?'Faturamento em % de atingimento da meta do mês (ex.: 76,5). Por segurança, os valores em R$ não são guardados: ao importar a planilha, o painel calcula o % e descarta os reais.':mn?'Digite em minutos (ex.: 113).':'Digite o número.')}
  <label class="tgl"><input type="checkbox" id="lb" ${k.b?'':'checked'}><span>Menor é melhor (abaixo da meta = verde)</span></label>
@@ -720,7 +725,7 @@ function detalhe(){const V=vis().filter(k=>!k.t);if(!V.length)return EMPTY();if(
  <div class="ut ${O.w?(O.n/O.w>=.5?'ok':'bad'):'na'}"><span>Meses na meta</span><b>${O.n}<small> /${O.w}</small></b><em>${O.w?Math.round(O.n/O.w*100)+'% até '+MF[cur]:'sem meses com meta'}</em></div></div>
  <div class="dg"><div class="pan"><div class="t">${k.n}${$?'<small>% de atingimento da meta</small>':''}</div>${cap(k,'m')}${chart(k,1,'m')}${cap(k,'d')}${chart(k,1,'d')}</div>
  <div class="pan"><b>Análise do indicador</b><ul class="ins">${ins||'<li>Sem dados suficientes para análise.</li>'}</ul></div></div>
- <div class="pan"><b>Histórico mensal · 2026</b><div class="tw"><table class="dtab"><tr><th>Mês</th>${$?'<th>% da meta</th><th>Meta</th>':'<th>Realizado</th><th>Meta</th>'}<th>Diferença</th><th>Situação</th></tr>${MF.map((mm,i)=>`<tr class="${i==cur?'cm':''}"><td>${mm}</td>${$?`<td>${fp(k,dv(k,i))}</td><td>${fp(k,dm(k,i))}</td>`:`<td>${fp(k,dv(k,i))}</td><td>${fp(k,dm(k,i))}</td>`}<td>${dif(i)}</td><td>${pil(i)}</td></tr>`).join('')}</table></div></div>`}
+ <div class="pan"><b>Histórico mensal · ${ANO}</b><div class="tw"><table class="dtab"><tr><th>Mês</th>${$?'<th>% da meta</th><th>Meta</th>':'<th>Realizado</th><th>Meta</th>'}<th>Diferença</th><th>Situação</th></tr>${MF.map((mm,i)=>`<tr class="${i==cur?'cm':''}"><td>${mm}</td>${$?`<td>${fp(k,dv(k,i))}</td><td>${fp(k,dm(k,i))}</td>`:`<td>${fp(k,dv(k,i))}</td><td>${fp(k,dm(k,i))}</td>`}<td>${dif(i)}</td><td>${pil(i)}</td></tr>`).join('')}</table></div></div>`}
 const fv=(k,x)=>x==null||x===''?'':k.u=='$'||k.u=='%'?String(+(x*100).toFixed(2)).replace('.',','):k.u=='min'?String(+(+x).toFixed(1)).replace('.',','):String(+(+x).toFixed(4)).replace('.',',');
 function atualizar(){const AN=area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1],A=AK(),L=A.filter(k=>!k.t),CZ=A.filter(k=>k.t=='cz'),D=spk(area,'dsa');
  let us=usec;if(us=='kpi'&&!L.length)us='imp';if(us=='cz'&&!CZ.length)us=L.length?'kpi':'imp';
@@ -734,18 +739,18 @@ function atualizar(){const AN=area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1],
  <div class="ugrp">Sistema</div>${nb('data-us="bk"',us=='bk',IC.db,'Backup e restauração','')}</aside>`;
  const body=us=='imp'?uImp(AN):us=='seg'?uSeg(AN):us=='cz'?uCz(AN,CZ):us=='bk'?uBk(AN):uKpi(k,AN);
  return `<div class="up">${nav}<section class="ubody">${body}</section></div>`}
-function diario(k){const nd=new Date(2026,cur+1,0).getDate(),D=(k.dd||{})[cur]||{},R$=k.u=='$',pc=k.u=='%',mn=k.u=='min',WD=['dom','seg','ter','qua','qui','sex','sáb'],
+function diario(k){const nd=new Date(ANO,cur+1,0).getDate(),D=(k.dd||{})[cur]||{},R$=k.u=='$',pc=k.u=='%',mn=k.u=='min',WD=['dom','seg','ter','qua','qui','sex','sáb'],
  f=(a,i)=>{const r=(D['r'+a]||[])[i];if(r)return r;return fv(k,(D[a]||[])[i])},
  fs=['v',...(k.x?['x']:[]),...(k.id=='pp'?[]:['m'])],hd={v:k.id=='pp'?'Agendado':R$?'Realizado do dia (% da meta do mês)':'Valor',x:'Encaixe',m:R$?'Meta do dia (% da meta do mês)':'Meta do dia'},
  dica=R$?'Digite quanto cada dia representa da meta do mês, em % (ex.: 3,2). Por segurança, os valores em R$ não são guardados. O total do mês é a soma dos dias e se atualiza sozinho. A meta do dia vem da planilha; em branco, vale a meta diária do mês (o valor em cinza), e sábado e domingo ficam com meta zero. Digite um valor para mudar um dia específico, por exemplo um feriado com meta 0. No painel, o gráfico diário compara o acumulado com a meta acumulada até cada dia.':pc?'Digite em % (ex.: 93,5).':mn?'Digite o tempo de cada lançamento, em minutos. Se houver mais de um no mesmo dia, separe com ponto e vírgula (ex.: 117; 192; 39). O valor do mês é a média de todos os lançamentos (o zero conta) e se atualiza sozinho; no fechamento fica a média final do mês.':'Digite o número do dia.';
- return `<div class="pan">${ph(2,'Lançamento diário',MF[cur]+' · 2026 · o total do mês é atualizado a partir dos dias')}<div class="row" style="margin-top:0"><label class="fl" style="max-width:260px">Mês de referência<select id="dmes">${MF.map((m,i)=>`<option value="${i}" ${i==cur?'selected':''}>${m}</option>`).join('')}</select></label>${k.u=='i'?'<button id="sm" title="Soma os dias e coloca como valor do mês">Somar os dias no total do mês</button>':''}</div>
+ return `<div class="pan">${ph(2,'Lançamento diário',MF[cur]+' · '+ANO+' · o total do mês é atualizado a partir dos dias')}<div class="row" style="margin-top:0"><label class="fl" style="max-width:260px">Mês de referência<select id="dmes">${MF.map((m,i)=>`<option value="${i}" ${i==cur?'selected':''}>${m}</option>`).join('')}</select></label>${k.u=='i'?'<button id="sm" title="Soma os dias e coloca como valor do mês">Somar os dias no total do mês</button>':''}</div>
  <p class="mt">${dica} Salva automaticamente. Vazio = sem dado.${k.id=='pp'||R$?'':' A meta do dia é opcional: vazia, vale a meta do mês.'}</p>
- ${mn&&k.v[cur]!=null||mn?`<p class="mt"><b>Média do mês até agora:</b> <span id="mdm">${k.v[cur]==null?'—':Math.round(k.v[cur])+' min'}</span></p>`:''}<div class="tw sc"><table class="wide"><tr><th>Dia</th>${fs.map(a=>`<th>${hd[a]}</th>`).join('')}</tr>${[...Array(nd).keys()].map(i=>{const w=new Date(2026,cur,i+1).getDay();return `<tr${w==0?' style="opacity:.6"':''}><td>${i+1} <span class="mt">${WD[w]}</span></td>${fs.map(a=>{const key='dm:'+cur+':'+i,ov=a=='m'&&(k.mo||{})[key],ph=mn&&a!='m'?'ex.: 117; 192':a=='m'&&R$?(isWd(cur,i)&&mdOf(k,cur)!=null?fv(k,mdOf(k,cur)):'0'):'';return `<td><div class="cin"><input data-dd="${a}" data-day="${i}" inputmode="decimal"${ph?` placeholder="${ph}"`:''} class="${ov?'ov':''}" value="${f(a,i)}">${ov?'<button class="rv" data-rv="KEY" title="Desfazer a alteração manual e voltar ao valor da planilha">↺</button>'.replace('KEY',key):''}</div></td>`}).join('')}</tr>`}).join('')}</table></div></div>`}
+ ${mn&&k.v[cur]!=null||mn?`<p class="mt"><b>Média do mês até agora:</b> <span id="mdm">${k.v[cur]==null?'—':Math.round(k.v[cur])+' min'}</span></p>`:''}<div class="tw sc"><table class="wide"><tr><th>Dia</th>${fs.map(a=>`<th>${hd[a]}</th>`).join('')}</tr>${[...Array(nd).keys()].map(i=>{const w=new Date(ANO,cur,i+1).getDay();return `<tr${w==0?' style="opacity:.6"':''}><td>${i+1} <span class="mt">${WD[w]}</span></td>${fs.map(a=>{const key='dm:'+cur+':'+i,ov=a=='m'&&(k.mo||{})[key],ph=mn&&a!='m'?'ex.: 117; 192':a=='m'&&R$?(isWd(cur,i)&&mdOf(k,cur)!=null?fv(k,mdOf(k,cur)):'0'):'';return `<td><div class="cin"><input data-dd="${a}" data-day="${i}" inputmode="decimal"${ph?` placeholder="${ph}"`:''} class="${ov?'ov':''}" value="${f(a,i)}">${ov?'<button class="rv" data-rv="KEY" title="Desfazer a alteração manual e voltar ao valor da planilha">↺</button>'.replace('KEY',key):''}</div></td>`}).join('')}</tr>`}).join('')}</table></div></div>`}
 const XO={type:'array',cellNF:true,cellStyles:true};
 /* escolher o mês clicando no nome do mês */
 function fecharMes(){const e=document.querySelector('.mpk');if(e)e.remove()}
 function mesPicker(btn){if(document.querySelector('.mpk')){fecharMes();return}
- const t=new Date(),hoje=t.getFullYear()==2026?t.getMonth():-1,r=btn.getBoundingClientRect(),d=document.createElement('div');
+ const t=new Date(),hoje=t.getFullYear()==ANO?t.getMonth():-1,r=btn.getBoundingClientRect(),d=document.createElement('div');
  d.className='mpk';d.setAttribute('role','menu');
  d.innerHTML=MF.map((m,i)=>`<button type="button" role="menuitem" data-mpk="${i}" class="${i==cur?'on':''} ${i==hoje?'hj':''}" title="${i==hoje?'Mês atual':''}">${m}</button>`).join('');
  document.body.appendChild(d);const w=d.offsetWidth;d.style.top=(r.bottom+8)+'px';d.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
@@ -762,7 +767,7 @@ async function readFiles(list){const fs=[...list].filter(f=>/\.(xlsx|xlsm|json)$
  const res=[];let lastAr=null,i=0;
  for(const f of fs){i++;toast(`Importando planilha ${i} de ${fs.length}…`,60000);
   if(/\.json$/i.test(f.name)){res.push({f:f.name,err:'backup .json: importe sozinho'});continue}
-  try{const wb=XLSX.read(await f.arrayBuffer(),XO),ar=arOf(f.name)||arWb(wb)||area,prevH=ihist[ar],r=importXlsx(wb,ar,f.name,true);if(!r.ch&&!r.nw){if(prevH)ihist[ar]=prevH;else delete ihist[ar];try{localStorage.setItem(IH,JSON.stringify(ihist))}catch(e){}res.push({f:f.name,err:'nenhum valor encontrado'})}else{res.push({f:f.name,ar,ch:r.ch,nw:r.nw,m:r.anual?-1:mi(f)});lastAr=ar}}
+  try{const wb=XLSX.read(await f.arrayBuffer(),XO),ar=arOf(f.name)||arWb(wb)||area,prevH=ihist[ar],r=importXlsx(wb,ar,f.name,true);if(!r.ch&&!r.nw){if(prevH)ihist[ar]=prevH;else delete ihist[ar];try{localStorage.setItem(IH,JSON.stringify(ihist))}catch(e){}res.push({f:f.name,err:r.err||'nenhum valor encontrado'})}else{res.push({f:f.name,ar,ch:r.ch,nw:r.nw,m:r.anual?-1:mi(f)});lastAr=ar}}
   catch(x){res.push({f:f.name,err:'não foi possível ler'})}
   await new Promise(r=>setTimeout(r,0))}
  if(lastAr&&lastAr!=area)setArea(lastAr);else{cur=last(area);render()}
@@ -829,7 +834,9 @@ function render(){document.getElementById('mo').textContent=MF[cur];if(!AV().som
  document.querySelector('.mn').style.visibility=tab=='atualizar'||tab=='config'?'hidden':'visible';
  document.getElementById('app').innerHTML=({detalhe,atualizar,config}[tab]||painel)()}
 const toast=(t,ms)=>{const e=document.getElementById('toast');e.textContent=t;e.style.whiteSpace='pre-line';e.style.display='block';e.onclick=()=>e.style.display='none';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||3500)};
-function importXlsx(wb,ar,fn,quiet){const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const anual=wb.SheetNames.some(s=>/lancamento/.test(nz(s)));let fm=MF.findIndex(m=>nz(fn||'').includes(nz(m)));const fmNome=fm>=0||anual;if(fm<0)fm=new Date().getFullYear()==2026?new Date().getMonth():cur;let ch=0,nw=0,fatU=0;const T=/^\d+:\d\d/,grid=ws=>{const r=XLSX.utils.decode_range(ws['!ref']||'A1'),o=[];for(let i=0;i<=r.e.r;i++){o[i]=[];for(let j=0;j<=r.e.c;j++)o[i][j]=ws[XLSX.utils.encode_cell({r:i,c:j})]||null}return o},
+function importXlsx(wb,ar,fn,quiet){const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const anual=wb.SheetNames.some(s=>/lancamento/.test(nz(s)));
+ if(anual){const ws=wb.Sheets[wb.SheetNames.find(s=>/lancamento/.test(nz(s)))],c=ws&&ws['A5'];const y=c&&c.t=='n'&&c.v>40000?XLSX.SSF.parse_date_code(c.v).y:null;
+  if(y&&y!=ANO){const m=`Esta planilha é de ${y}, mas o painel está mostrando ${ANO}. Troque o ano no topo do painel (ao lado da filial) e importe de novo.`;if(quiet)return{ch:0,nw:0,anual,err:m};toast(m,12000);return{ch:0,nw:0,anual,err:m}}}let fm=MF.findIndex(m=>nz(fn||'').includes(nz(m)));const fmNome=fm>=0||anual;if(fm<0)fm=new Date().getFullYear()==ANO?new Date().getMonth():cur;let ch=0,nw=0,fatU=0;const T=/^\d+:\d\d/,grid=ws=>{const r=XLSX.utils.decode_range(ws['!ref']||'A1'),o=[];for(let i=0;i<=r.e.r;i++){o[i]=[];for(let j=0;j<=r.e.c;j++)o[i][j]=ws[XLSX.utils.encode_cell({r:i,c:j})]||null}return o},
  tm=c=>!!c&&c.t=='n'&&(T.test(c.w||'')||/h/i.test(c.z||'')),cn=(c,mn)=>!c||c.t!='n'?null:(tm(c)||(mn&&c.v<1.5))?Math.round(c.v*1440):c.v,
  set=(k,f,a)=>{if(f=='x'&&!k.x)k.x=P([]);a.forEach((x,i)=>{if(x!=null){k[f][i]=x;ch++}})},
  setM=(k,a)=>a.forEach((x,i)=>{if(x==null)return;const o=(k.mo||{})['m:'+i];if(o){o.x=x;return}k.m[i]=x;ch++}),
@@ -837,7 +844,7 @@ function importXlsx(wb,ar,fn,quiet){const nz=s=>s.normalize('NFD').replace(/[\u0
  /* planilha anual: aba "Lançamento diário" (uma linha por dia do ano) e aba "Cruzes" (status por dia) */
  {const acha=nm=>{const n=String(nm).trim(),l=n.toLowerCase();let k=K.find(z=>z.a==ar&&!z.t&&z.n.toLowerCase()==l);
    if(!k&&ar=='of'){if(/fatur/.test(l)&&!/pit/.test(l))k=K.find(z=>z.id=='fat');else{const p=KN.find(p=>p[0].test(l));if(p)k=K.find(z=>z.id==p[1])}}return k},
-   dataDe=c=>{if(!c||c.t!='n'||c.v<40000)return null;const d=XLSX.SSF.parse_date_code(c.v);return d&&d.y==2026?{m:d.m-1,d:d.d}:null},
+   dataDe=c=>{if(!c||c.t!='n'||c.v<40000)return null;const d=XLSX.SSF.parse_date_code(c.v);return d&&d.y==ANO?{m:d.m-1,d:d.d}:null},
    stCruz=v=>{const t=nz(String(v||'').trim());return !t?null:/nao conforme/.test(t)?3:/melhoria/.test(t)?2:/conforme/.test(t)?1:null};
   /* metas digitadas (aba Metas) e "Valor fechado" (aba KPIs): não dependem de fórmulas calculadas pelo Excel */
   if(anual)wb.SheetNames.forEach(sn=>{const n0=nz(sn).trim();if(n0!='metas'&&n0!='kpis')return;const g=grid(wb.Sheets[sn]);
@@ -872,8 +879,8 @@ function importXlsx(wb,ar,fn,quiet){const nz=s=>s.normalize('NFD').replace(/[\u0
     if(hw>=0){const Q=Z('pir');Q.z.w=Q.z.w||{};g[hw].forEach((c,j)=>{const mm=c&&c.t=='s'&&String(c.v).trim().match(/^W(\d{1,2})$/i);if(!mm)return;const w=+mm[1];for(let ri=0;ri<6;ri++){const x=(g[hw+1+ri]||[])[j];if(x&&x.t=='n'){(Q.z.w[w]=Q.z.w[w]||[null,null,null,null,null,null])[ri]=x.v;ch++}}if(Q.z.wo)delete Q.z.wo[w]})}
     const hdw=g.findIndex(r=>r.filter(c=>wdi(c)>=0).length>=5);
     if(hdw>=0){const cols=g[hdw].map((c,j)=>wdi(c)>=0?[j,wdi(c)]:null).filter(Boolean),t0=new Date();
-     if(cols.length&&t0.getFullYear()==2026&&t0.getMonth()==fm){const a=new Date(2026,t0.getMonth(),t0.getDate());while(a.getDay()!=cols[0][1])a.setDate(a.getDate()-1);const Q=Z('pir');Q.z.d=Q.z.d||{};
-      cols.forEach(([j],n)=>{const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+n);if(d.getFullYear()!=2026||d>t0)return;for(let ri=0;ri<6;ri++){const x=(g[hdw+1+ri]||[])[j];if(x&&x.t=='n'){const m=d.getMonth(),M0=Q.z.d[m]=Q.z.d[m]||PYR.map(()=>Array(31).fill(null));M0[ri][d.getDate()-1]=x.v;ch++}}});
+     if(cols.length&&t0.getFullYear()==ANO&&t0.getMonth()==fm){const a=new Date(ANO,t0.getMonth(),t0.getDate());while(a.getDay()!=cols[0][1])a.setDate(a.getDate()-1);const Q=Z('pir');Q.z.d=Q.z.d||{};
+      cols.forEach(([j],n)=>{const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+n);if(d.getFullYear()!=ANO||d>t0)return;for(let ri=0;ri<6;ri++){const x=(g[hdw+1+ri]||[])[j];if(x&&x.t=='n'){const m=d.getMonth(),M0=Q.z.d[m]=Q.z.d[m]||PYR.map(()=>Array(31).fill(null));M0[ri][d.getDate()-1]=x.v;ch++}}});
 }}
     {const Q=spk(ar,'pir');if(Q&&(Q.z.w||Q.z.d))for(let m=0;m<12;m++){if(PYR.every((_,c)=>Q.z.r[c][m]==null)){const T=PYR.map((_,c)=>mTot(Q.z,c,m));if(T.some(x=>x!=null))PYR.forEach((_,c)=>{Q.z.r[c][m]=T[c]??0;ch++})}}}}
    if(/cruz/i.test(sn)){const k=/ambiente/i.test(sn)?Z('cza'):/satisf/i.test(sn)?Z('czc'):null;if(!k)return;
@@ -925,7 +932,7 @@ document.addEventListener('change',e=>{const t=e.target;
  else if(t.dataset.dd){const k=K.find(z=>z.id==sel),a=t.dataset.dd,i=+t.dataset.day;let x=pn(t.value,k.u=='i');x=x==null?null:(k.u=='%'||k.u=='$')&&a!='x'?x/100:x;
   k.dd=k.dd||{};const D=k.dd[cur]=k.dd[cur]||{};if(!D[a])D[a]=Array(31).fill(null);if(a=='m'&&D.m[i]!==x){const key='dm:'+cur+':'+i;ovr(k,key,D.m[i]);t.classList.add('ov');const c=t.closest('.cin');if(c&&!c.querySelector('.rv'))c.insertAdjacentHTML('beforeend','<button class="rv" data-rv="'+key+'" title="Desfazer a alteração manual e voltar ao valor da planilha">↺</button>')}if(!(k.u=='min'&&(a=='v'||a=='x')))D[a][i]=x;if(k.u=='min'&&(a=='v'||a=='x')){const tk=t.value.split(/[; ]+/).map(z=>parseFloat(z.replace(',','.'))).filter(z=>!isNaN(z)),nk='n'+a,rk='r'+a;D[a][i]=tk.length?tk.reduce((p,r)=>p+r,0)/tk.length:null;if(!D[nk])D[nk]=Array(31).fill(null);if(!D[rk])D[rk]=Array(31).fill(null);D[nk][i]=tk.length||null;D[rk][i]=tk.length?t.value.trim():null;let S=0,N=0;D[a].forEach((z,j)=>{if(z!=null){const c=D[nk][j]||1;S+=z*c;N+=c}});k[a][cur]=N?S/N:null;const e=document.querySelector('input[data-f="'+a+'"][data-i="'+cur+'"]');if(e)e.value=fv(k,k[a][cur]);const mm=document.getElementById('mdm');if(mm&&a=='v')mm.textContent=k[a][cur]==null?'—':Math.round(k[a][cur])+' min'}
  if(k.u=='$'&&a=='v'){const q=D.v.filter(z=>z!=null);if(q.length){k.v[cur]=q.reduce((p,r)=>p+r,0);const e=document.querySelector('input[data-f="v"][data-i="'+cur+'"]');if(e)e.value=fv(k,k.v[cur]);const pc=document.querySelector('[data-p="'+cur+'"]');if(pc)pc.textContent=fp(k,dv(k,cur))}}if(!(k.u=='min'&&(a=='v'||a=='x')))t.value=fv(k,x);save()}
- else if(t.dataset.pd){const Q=spk(area,'pir',1),z=Q.z,[c,i]=t.dataset.pd.split(':').map(Number),x=parseInt(t.value),v=isNaN(x)?null:Math.max(0,x);z.d=z.d||{};const M0=z.d[cur]=z.d[cur]||PYR.map(()=>Array(31).fill(null));M0[c]=M0[c]||Array(31).fill(null);M0[c][i]=v;t.value=v??'';z.wo=z.wo||{};z.wo[isoW(new Date(2026,cur,i+1))]=1;
+ else if(t.dataset.pd){const Q=spk(area,'pir',1),z=Q.z,[c,i]=t.dataset.pd.split(':').map(Number),x=parseInt(t.value),v=isNaN(x)?null:Math.max(0,x);z.d=z.d||{};const M0=z.d[cur]=z.d[cur]||PYR.map(()=>Array(31).fill(null));M0[c]=M0[c]||Array(31).fill(null);M0[c][i]=v;t.value=v??'';z.wo=z.wo||{};z.wo[isoW(new Date(ANO,cur,i+1))]=1;
   PYR.forEach((_,cc)=>{const x=mTot(z,cc,cur);if(x!=null)z.r[cc][cur]=x});save();
   PYR.forEach((_,cc)=>{mWeeks(cur).forEach(w=>{const e=document.getElementById('pw-'+cc+'-'+w);if(e)e.textContent=wVal(z,cc,w)??''});const e=document.getElementById('pm-'+cc);if(e)e.textContent=z.r[cc][cur]??'';const e2=document.querySelector(`input[data-pr="${cc}"][data-i="${cur}"]`);if(e2)e2.value=z.r[cc][cur]??'';const y=document.getElementById('py-'+cc);if(y)y.textContent=z.r[cc].reduce((a,b)=>a+(b||0),0)})}
  else if(t.dataset.sp){const D=spk(area,'dsa',1),f=t.dataset.sp;if(f=='auto')D.z.auto=t.checked?1:0;else if(f=='n')D.z.n=Math.max(0,parseInt(t.value)||0);else D.z.d=t.value;save();const n=dsaN(D.z),e=document.getElementById('dsav'),bx=document.getElementById('dsab');if(e)e.textContent=n;if(bx)bx.className='dsan '+(n>0?'ok':'bad')}
@@ -1001,9 +1008,13 @@ if(!ok(f))f='cuiaba';
 const b=BRS.find(x=>x[0]==f);
 const w=document.getElementById('who');
 w.innerHTML='<label class="fil" title="Trocar filial"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select aria-label="Filial">'+BRS.map(x=>'<option value="'+x[0]+'"'+(x[0]==f?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></label>';
-w.querySelector('select').addEventListener('change',e=>{try{localStorage.setItem(FK,e.target.value)}catch(x){}
+w.querySelector('.fil select').addEventListener('change',e=>{try{localStorage.setItem(FK,e.target.value)}catch(x){}
  const u=new URL(location.href);u.searchParams.delete('filial');location.href=u.toString()});
-cloudSync(b[0],()=>bootApp({slug:b[0],name:b[1]}));
+{const anos=[];for(let a=2026;a<=Math.max(2027,new Date().getFullYear());a++)anos.push(a);
+ w.insertAdjacentHTML('beforeend','<label class="fil ano" title="Trocar ano"><select aria-label="Ano">'+anos.map(a=>'<option'+(a==ANO?' selected':'')+'>'+a+'</option>').join('')+'</select></label>');
+ w.querySelector('.ano select').addEventListener('change',e=>{const u=new URL(location.href),a=+e.target.value;if(a==Math.max(2026,new Date().getFullYear()))u.searchParams.delete('ano');else u.searchParams.set('ano',a);location.href=u.toString()})}
+const sl=ANO==2026?b[0]:b[0]+'-'+ANO;
+cloudSync(sl,()=>bootApp({slug:sl,name:b[1]}));
 })();
 
 /* ---------- Nuvem (Firebase Firestore, projeto exclusivo do painel) ----------
