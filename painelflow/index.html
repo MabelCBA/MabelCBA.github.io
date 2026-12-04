@@ -438,7 +438,7 @@ table.dtab{max-width:none}.dtab tr.cm td{background:color-mix(in srgb,var(--info
 @media (max-width:560px){.ys{grid-template-columns:1fr 1fr}.ys>div:last-child{display:none}}
 .chip.d1{background:var(--info);color:var(--cd);border-color:var(--info);font-weight:700}
 
-.c.fx .t{font-size:clamp(24px,2.2vw,52px)}.c.fx .v{font-size:clamp(64px,6.5vw,160px)}.c.fx .side .chip{font-size:clamp(14px,1.1vw,24px);padding:.35em .7em}.c.fx .eyb{color:var(--meta)}
+.c.fx .t{font-size:clamp(24px,2.2vw,52px)}.c.fx .v{font-size:clamp(56px,5vw,120px)}.c.fx .side .chip{font-size:clamp(14px,1.1vw,24px);padding:.35em .7em}.c.fx .eyb{color:var(--meta)}
 /* Gráficos legíveis na TV: barras mais vivas, valores grandes com fundo, meta mais visível */
 .bar{opacity:.8;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 100%,#fff 12%),color-mix(in srgb,var(--bc) 78%,#000 22%))}
 .ch.d .bar{opacity:.9}
@@ -460,14 +460,14 @@ table.dtab{max-width:none}.dtab tr.cm td{background:color-mix(in srgb,var(--info
 .ch.d:not(.full) .vv{background:none;border:0;padding:0;font-size:clamp(10px,.7vw,16px)!important;font-weight:700}
 .ch.d:not(.full) .vv.cv{padding:3px 1px;font-size:clamp(10px,.72vw,17px)!important}
 .ch:not(.full) .mlb{font-size:clamp(11px,.78vw,19px)!important}
-.c.fx .ch .col .vv{font-size:clamp(18px,1.5vw,36px)!important;padding:2px 8px;border-radius:7px;font-weight:800}.c.fx .ch .col .vv.cv{font-size:clamp(22px,2vw,48px)!important}.c.fx .ch.d .col .vv{font-size:clamp(12px,.9vw,22px)!important;padding:1px 3px}.c.fx .ch .col .mlb{font-size:clamp(15px,1.2vw,30px)!important}.c.fx .ch .tick{border-top-width:4px}
+.c.fx .ch .col .vv{font-size:clamp(18px,1.5vw,36px)!important;padding:2px 8px;border-radius:7px;font-weight:800}.c.fx .ch .col .vv.cv{font-size:clamp(22px,2vw,48px)!important}.c.fx .ch.d .col .vv{font-size:clamp(13px,1vw,24px)!important}.c.fx .ch.d .col .vv.cv{font-size:clamp(16px,1.3vw,32px)!important}.c.fx .ch.d .col .mlb{font-size:clamp(13px,1vw,24px)!important}.c.fx .ch .col .mlb{font-size:clamp(15px,1.2vw,30px)!important}.c.fx .ch .tick{border-top-width:4px}
 [data-theme="light"] .vv.cv.ok{color:#fff}
 /* valores: texto limpo, sem caixa nem borda, branco com sombra para contraste */
 .ch .col .vv,.ch .col .vv.ok,.ch .col .vv.bad,.ch .col .vv.cv{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--tx)!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.5)}
 .ch .col .vv.cv{color:#fff!important;font-weight:800}
 [data-theme="light"] .ch .col .vv{text-shadow:0 0 4px #fff,0 0 8px #fff}
 [data-theme="light"] .ch .col .vv.cv{color:#0b1220!important}
-.c.fx .ch.full{flex:1 1 0;height:auto;min-height:150px}.c.fx .ch.d.full{flex:1 1 0}
+.c.fx .ch.full{flex:1 1 0;height:auto;min-height:130px}.c.fx .ch.d.full{flex:1.7 1 0;min-height:220px}.c.fx .ch.d .bar{left:14%;right:14%}.c.fx .ch.d .tick{border-top-width:3px}
 /* Cabeçalho: logos | título central | NORS. Controles numa barra lateral recolhida (só ícones) que abre ao passar o mouse */
 header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:1rem}
 header .brand{grid-column:1;flex:none;min-width:0}
@@ -555,7 +555,7 @@ const KEY=SK('kpi-v2'),CK=SK('kpi-cfg'),snap=()=>JSON.stringify(K.map(k=>({id:k.
 let cfg={title:'Daily Kaizen – Oficina '+BR.name,sub:'Painel de indicadores (KPIs)',hidden:[],order:[],logo:"",logoH:4,logoBg:0,areasOff:[],areaNomes:{}};
 function loadCfg(s){try{const o=JSON.parse(s);if(o){if(typeof o.title=='string')cfg.title=o.title;if(typeof o.sub=='string')cfg.sub=o.sub;if(Array.isArray(o.hidden))cfg.hidden=o.hidden;if(Array.isArray(o.order))cfg.order=o.order;if(typeof o.logo=="string")cfg.logo=o.logo;if(+o.logoH)cfg.logoH=+o.logoH;cfg.logoBg=o.logoBg?1:0;if(Array.isArray(o.areasOff))cfg.areasOff=o.areasOff;if(o.areaNomes&&typeof o.areaNomes=='object')cfg.areaNomes=o.areaNomes}}catch(e){}}
 const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
-const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.40 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
+const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.41 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
 const fixRev=()=>K.forEach(k=>{if(!k.t&&/fatur/i.test(k.n)&&k.u!="$")k.u="$"});
 function load(s){try{let o=JSON.parse(s);if(!Array.isArray(o)){if(o.cfg)loadCfg(JSON.stringify(o.cfg));o=o.k||[]}o.forEach(o=>{if(o.id=="czs")return;const k=K.find(z=>z.id==o.id);if(k){k.v=o.v;k.m=o.m;if(o.x)k.x=o.x;if(o.dd)k.dd=o.dd;if(o.z)k.z=o.z;if(o.b!=null)k.b=o.b;if(o.md)k.md=o.md;if(o.mo)k.mo=o.mo;if(o.sl)k.sl=1;if(o.n&&k.id=='fat')k.n=o.n}else if(o.n&&o.a)K.push({...o,v:o.v||P([]),m:o.m||P([])})});fixRev()}catch(e){}}
 let lastSave=null;const svTxt=()=>lastSave?'Salvo às '+lastSave.toLocaleTimeString('pt-BR'):'Salvamento automático';
@@ -624,7 +624,7 @@ function series(k,md){if(md!='d')return{n:12,lb:i=>M[i],cu:cur,V:i=>k.v[i]==null
  return{n:new Date(ANO,cur+1,0).getDate(),lb:i=>i+1,cu:(()=>{const t=new Date();return t.getFullYear()==ANO&&t.getMonth()==cur?t.getDate()-1:-1})(),V,T,S:i=>k.u=='$'?(V(i)==null?'na':V(i)>=T(i)-1e-9?'ok':'bad'):stv(k,V(i),T(i))}}
 function chart(k,full,md){const s=series(k,md),R=[...Array(s.n).keys()],a=R.flatMap(i=>[s.V(i),s.T(i)]).filter(x=>x!=null);
  if(md=='d'&&!R.some(i=>s.V(i)!=null))return `<div class="ch d${full?' full':''}"><span class="mt">${k.u=='$'&&dd(k,'v').some(x=>x!=null)&&k.m[cur]==null?'Informe a meta de faturamento de '+MF[cur]+' em “Atualizar” para ver o acumulado.':'Sem dados diários em '+MF[cur]+'. Lance os dias em “Atualizar” ou importe a planilha deste mês.'}</span></div>`;
- const vs=R.map(i=>s.V(i)).filter(x=>x!=null),ts=R.map(i=>s.T(i)).filter(x=>x!=null),mx=Math.max((Math.max(...vs,0)||0)*(full?1.14:(md=='d'?1.6:1.45)),(Math.max(...ts,0)||0)/(full?.66:(md=='d'?.45:.5)))||1,ms=R.map(i=>s.T(i)).filter(x=>x!=null),cst=ms.length>1&&ms.every(x=>Math.abs(x-ms[0])<1e-9),li=md=='d'?R.filter(i=>s.V(i)!=null).pop():-1,
+ const vs=R.map(i=>s.V(i)).filter(x=>x!=null),ts=R.map(i=>s.T(i)).filter(x=>x!=null),mx=Math.max((Math.max(...vs,0)||0)*(full?1.14:(md=='d'?1.6:1.45)),(Math.max(...ts,0)||0)/(full?(md=='d'&&isFat(k)?.9:.66):(md=='d'?.45:.5)))||1,ms=R.map(i=>s.T(i)).filter(x=>x!=null),cst=ms.length>1&&ms.every(x=>Math.abs(x-ms[0])<1e-9),li=md=='d'?R.filter(i=>s.V(i)!=null).pop():-1,
  fl=(k,v,pr)=>full||pr?(k.u=='min'?Math.round(v):fp(k,v)):PC(k)?Math.round(v*100)+'%':k.u=='min'?Math.round(v):Math.abs(v)>=1e3?(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:Math.abs(v)>=1e4?0:1})+'k':nf(Math.round(v*10)/10);
  return `<div class="ch${md=='d'?' d':''}${full?' full':''}${cst?' cst':''}">`+R.map(i=>{const v=s.V(i),m=s.T(i),h=v==null?0:Math.max(v/mx*100,1.5),
   sun=md=='d'&&[0,6].includes(new Date(ANO,cur,i+1).getDay()),
