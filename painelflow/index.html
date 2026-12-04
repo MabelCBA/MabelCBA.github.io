@@ -438,6 +438,7 @@ table.dtab{max-width:none}.dtab tr.cm td{background:color-mix(in srgb,var(--info
 @media (max-width:560px){.ys{grid-template-columns:1fr 1fr}.ys>div:last-child{display:none}}
 .chip.d1{background:var(--info);color:var(--cd);border-color:var(--info);font-weight:700}
 
+.c.fx .t{font-size:clamp(24px,2.2vw,52px)}.c.fx .v{font-size:clamp(64px,6.5vw,160px)}.c.fx .side .chip{font-size:clamp(14px,1.1vw,24px);padding:.35em .7em}.c.fx .eyb{color:var(--meta)}
 /* Cabeçalho: logos | título central | NORS. Controles numa barra lateral recolhida (só ícones) que abre ao passar o mouse */
 header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:1rem}
 header .brand{grid-column:1;flex:none;min-width:0}
@@ -471,7 +472,7 @@ body.pres>header .tbar .mn button:not(.mo){display:none}body.pres .tbar .mn{bord
 </head>
 <body>
 <header>
- <div class="brand"><div class="logos"><img src="logo-flow.png" alt="Flow"><img src="logo-vps.png" alt="VPS Transforma"></div></div>
+ <div class="brand"></div>
  <h1 id="h1"><span id="ti"></span><small id="su"></small></h1>
  <div class="hr">
  <div class="clock" aria-hidden="true"><b id="clk"></b><span id="cld"></span></div>
@@ -525,7 +526,7 @@ const KEY=SK('kpi-v2'),CK=SK('kpi-cfg'),snap=()=>JSON.stringify(K.map(k=>({id:k.
 let cfg={title:'Daily Kaizen – Oficina '+BR.name,sub:'Painel de indicadores (KPIs)',hidden:[],order:[],logo:"",logoH:4,logoBg:0,areasOff:[],areaNomes:{}};
 function loadCfg(s){try{const o=JSON.parse(s);if(o){if(typeof o.title=='string')cfg.title=o.title;if(typeof o.sub=='string')cfg.sub=o.sub;if(Array.isArray(o.hidden))cfg.hidden=o.hidden;if(Array.isArray(o.order))cfg.order=o.order;if(typeof o.logo=="string")cfg.logo=o.logo;if(+o.logoH)cfg.logoH=+o.logoH;cfg.logoBg=o.logoBg?1:0;if(Array.isArray(o.areasOff))cfg.areasOff=o.areasOff;if(o.areaNomes&&typeof o.areaNomes=='object')cfg.areaNomes=o.areaNomes}}catch(e){}}
 const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
-const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.32 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
+const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.33 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
 const fixRev=()=>K.forEach(k=>{if(!k.t&&/fatur/i.test(k.n)&&k.u!="$")k.u="$"});
 function load(s){try{let o=JSON.parse(s);if(!Array.isArray(o)){if(o.cfg)loadCfg(JSON.stringify(o.cfg));o=o.k||[]}o.forEach(o=>{if(o.id=="czs")return;const k=K.find(z=>z.id==o.id);if(k){k.v=o.v;k.m=o.m;if(o.x)k.x=o.x;if(o.dd)k.dd=o.dd;if(o.z)k.z=o.z;if(o.b!=null)k.b=o.b;if(o.md)k.md=o.md;if(o.mo)k.mo=o.mo;if(o.sl)k.sl=1;if(o.n&&k.id=='fat')k.n=o.n}else if(o.n&&o.a)K.push({...o,v:o.v||P([]),m:o.m||P([])})});fixRev()}catch(e){}}
 let lastSave=null;const svTxt=()=>lastSave?'Salvo às '+lastSave.toLocaleTimeString('pt-BR'):'Salvamento automático';
@@ -615,7 +616,7 @@ const gapChip=k=>{const v=dv(k,cur),m=dm(k,cur);if(v==null||m==null)return '';co
  const t=gp(k,a).replace(/^\+/,'');return `<span class="chip ${ok?'ok':'bad'}">${ok?(k.b?'▲ '+t+' acima da meta':'▼ '+t+' abaixo do limite'):(k.b?'Faltam '+t+' para a meta':'▲ '+t+' acima do limite')}</span>`};
 function card0(k){const s=st(k,cur),v=dv(k,cur),m=dm(k,cur),pv=cur>0?dv(k,cur-1):null,o=d1(k,cur),dl=o?`${String(o.d+1).padStart(2,'0')}/${String(cur+1).padStart(2,'0')}`:'';let d2='';
  if(!o&&v!=null&&pv!=null){const d=v-pv;if(Math.abs(d)>1e-9)d2=`<span class="chip ${(d>0)==!!k.b?'ok':'bad'}">${d>0?'▲':'▼'} ${gp(k,d)} vs ${M[cur-1]}</span>`}
- return `<div class="c ${s}"><div class="ct"><div class="t">${k.n}${k.u=='$'?'<small>% de atingimento da meta</small>':k.u=='min'?'<small>média do mês</small>':''}</div><span class="pill ${s}">${PL[s]}</span><button class="x" data-hide="${k.id}" title="Ocultar este KPI" aria-label="Ocultar ${k.n}">×</button></div>
+ return `<div class="c ${s}${isFat(k)&&!matchMedia('(max-width:900px)').matches?' w6 fx':''}"><div class="ct"><div class="t">${isFat(k)?'<span class="eyb">Destaque · Faturamento</span>':''}${k.n}${k.u=='$'?'<small>% de atingimento da meta</small>':k.u=='min'?'<small>média do mês</small>':''}</div><span class="pill ${s}">${PL[s]}</span><button class="x" data-hide="${k.id}" title="Ocultar este KPI" aria-label="Ocultar ${k.n}">×</button></div>
  <div class="vr"><div class="v">${fp(k,v)}</div><div class="side">${o?`<span class="chip" title="Calculado com os dias lançados em ${MF[cur]}">${o.lb} até ${dl}</span>`:''}${m==null?'<span class="chip">Sem meta</span>':k.u=='$'?'<span class="chip mt2">Meta 100%</span>':`<span class="chip mt2">Meta ${fp(k,m)}</span>`}${k.x&&k.x[cur]!=null?`<span class="chip">Encaixe ${fp(k,k.x[cur])}</span>`:''}${d2}</div></div>
 
  ${cap(k,'m')}${chart(k,false,'m')}${cap(k,'d')}${chart(k,false,'d')}</div>`}
@@ -627,8 +628,9 @@ function strip(){const V=vis().filter(k=>!k.t),w=V.filter(k=>dv(k,cur)!=null&&dm
  <div class="sms"><div class="sm ok"><b>${ok}</b><span>Na meta</span></div><div class="sm bad"><b>${bd}</b><span>Fora da meta</span></div><div class="sm"><b>${na}</b><span>Sem dado ou meta</span></div>${sn!=null?`<div class="sm saf ${sn>0?'ok':'bad'}"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>${sn}</b><span>Dias sem acidentes${sa?' · '+sa+' acid. em '+M[cur]:''}</span></div>`:''}</div>
  ${pager()}<div class="lg"><span><i class="lb ok"></i>Na meta</span><span><i class="lb bad"></i>Fora da meta</span><span><i class="lm"></i>Meta</span></div></div>`}
 const EMPTY=()=>AK().length?'<div class="pan">Nenhum KPI selecionado. Abra “Personalizar” e escolha o que exibir.</div>':'<div class="pan"><b>Ainda sem dados em '+AREAS.find(a=>a[0]==area)[1]+'.</b><p class="mt">Abra “Atualizar” e envie a planilha desta aba. Os KPIs são criados automaticamente.</p></div>';
-const W6=k=>k.t=='cz'?6:k.t=='pir'?2:1;
-const paginate=V=>{if(matchMedia('(max-width:900px)').matches)return[V];const P=[[]],cap=innerHeight>=860?6:3,gr=k=>!k.t?0:k.t=='cz'?2:1;let w=0,g0=null;V.forEach(k=>{const x=W6(k),g=gr(k);if((w+x>cap||(g0!=null&&g!=g0&&g>0))&&P[P.length-1].length){P.push([]);w=0}g0=g;P[P.length-1].push(k);w+=x});return P};
+const isFat=k=>!k.t&&k.u=='$';/* Faturamento: sempre sozinho numa página, em destaque */
+const W6=k=>k.t=='cz'||isFat(k)?6:k.t=='pir'?2:1;
+const paginate=V=>{if(matchMedia('(max-width:900px)').matches)return[V];const P=[[]],cap=innerHeight>=860?6:3,gr=k=>isFat(k)?3:!k.t?0:k.t=='cz'?2:1;let w=0,g0=null;V.forEach(k=>{const x=W6(k),g=gr(k);if((w+x>cap||(g0!=null&&g!=g0&&(g>0||g0==3)))&&P[P.length-1].length){P.push([]);w=0}g0=g;P[P.length-1].push(k);w+=x});return P};
 let pg=0,auto=true,rotA=false,dragId=null,lastSw=0,lastDr=0;try{auto=localStorage.getItem(SK('kpi-auto'))!='0';rotA=localStorage.getItem(SK('kpi-rota'))=='1'}catch(e){}
 const pages=()=>Math.max(1,paginate(vis()).length);
 const pager=()=>{const np=pages();return `<div class="pg"><button data-pg="-1" aria-label="Página anterior">‹</button><b>${pg+1}/${np}</b><button data-pg="1" aria-label="Próxima página">›</button><select id="ts" title="Tempo de cada tela">${[10,15,20,30,45,60,90,120].map(n=>`<option value="${n}" ${n==tsec?'selected':''}>${n} s</option>`).join('')}</select><button id="au" class="${auto?'on':''}" title="Trocar de tela automaticamente">${auto?'⏸ Auto':'▶ Auto'}</button><button id="ra" class="${rotA?'on':''}" title="Ao terminar as telas desta área, passa para a próxima área (Oficina → Consultoria → …)">${rotA?'✓ ':''}Todas as áreas</button></div>`};
