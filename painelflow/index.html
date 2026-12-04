@@ -439,6 +439,29 @@ table.dtab{max-width:none}.dtab tr.cm td{background:color-mix(in srgb,var(--info
 .chip.d1{background:var(--info);color:var(--cd);border-color:var(--info);font-weight:700}
 
 .c.fx .t{font-size:clamp(24px,2.2vw,52px)}.c.fx .v{font-size:clamp(64px,6.5vw,160px)}.c.fx .side .chip{font-size:clamp(14px,1.1vw,24px);padding:.35em .7em}.c.fx .eyb{color:var(--meta)}
+/* Gráficos legíveis na TV: barras mais vivas, valores grandes com fundo, meta mais visível */
+.bar{opacity:.8;background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 100%,#fff 12%),color-mix(in srgb,var(--bc) 78%,#000 22%))}
+.ch.d .bar{opacity:.9}
+.col.cur .bar,.ch.full .bar{opacity:1;box-shadow:0 0 18px color-mix(in srgb,var(--bc) 45%,transparent)}
+.tick{border-top:3px dashed var(--meta);opacity:.95}
+.vv{font-family:var(--fc);font-size:clamp(13px,1.05vw,26px)!important;font-weight:700;color:var(--tx);background:color-mix(in srgb,var(--cd) 88%,transparent);border:1px solid var(--bd);border-radius:6px;padding:1px 5px;line-height:1.15;z-index:3}
+.vv.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.vv.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.vv.cv{font-size:clamp(16px,1.4vw,34px)!important;font-weight:800;color:#fff;background:var(--st,var(--cd));border:0;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.vv.cv.ok{background:var(--ok);color:#04130b}.vv.cv.bad{background:var(--bad);color:#fff}
+.ch.d .vv{font-size:clamp(11px,.85vw,20px)!important;padding:0 3px}
+.ch.d .vv.cv{font-size:clamp(13px,1.05vw,26px)!important}
+.ch.d:not(.full) .vv{padding:3px 1px}
+.mlb{font-size:clamp(12px,.95vw,22px)!important;color:color-mix(in srgb,var(--tx) 78%,transparent);font-weight:600}
+.col.cur .mlb{color:var(--info);font-weight:800}
+.ch.d .mlb{font-size:clamp(10px,.75vw,17px)!important}
+.ch:not(.full):not(.d) .vv{font-size:clamp(12px,.86vw,20px)!important;padding:0 3px;border-radius:4px}
+.ch:not(.full):not(.d) .vv.cv{font-size:clamp(14px,1.08vw,26px)!important;padding:1px 4px}
+.ch.d:not(.full) .vv{background:none;border:0;padding:0;font-size:clamp(10px,.7vw,16px)!important;font-weight:700}
+.ch.d:not(.full) .vv.cv{padding:3px 1px;font-size:clamp(10px,.72vw,17px)!important}
+.ch:not(.full) .mlb{font-size:clamp(11px,.78vw,19px)!important}
+.c.fx .vv{font-size:clamp(16px,1.35vw,32px)!important}.c.fx .vv.cv{font-size:clamp(20px,1.8vw,44px)!important}.c.fx .mlb{font-size:clamp(14px,1.15vw,28px)!important}
+[data-theme="light"] .vv.cv.ok{color:#fff}
 /* Cabeçalho: logos | título central | NORS. Controles numa barra lateral recolhida (só ícones) que abre ao passar o mouse */
 header{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:1rem}
 header .brand{grid-column:1;flex:none;min-width:0}
@@ -526,7 +549,7 @@ const KEY=SK('kpi-v2'),CK=SK('kpi-cfg'),snap=()=>JSON.stringify(K.map(k=>({id:k.
 let cfg={title:'Daily Kaizen – Oficina '+BR.name,sub:'Painel de indicadores (KPIs)',hidden:[],order:[],logo:"",logoH:4,logoBg:0,areasOff:[],areaNomes:{}};
 function loadCfg(s){try{const o=JSON.parse(s);if(o){if(typeof o.title=='string')cfg.title=o.title;if(typeof o.sub=='string')cfg.sub=o.sub;if(Array.isArray(o.hidden))cfg.hidden=o.hidden;if(Array.isArray(o.order))cfg.order=o.order;if(typeof o.logo=="string")cfg.logo=o.logo;if(+o.logoH)cfg.logoH=+o.logoH;cfg.logoBg=o.logoBg?1:0;if(Array.isArray(o.areasOff))cfg.areasOff=o.areasOff;if(o.areaNomes&&typeof o.areaNomes=='object')cfg.areaNomes=o.areaNomes}}catch(e){}}
 const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
-const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.33 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
+const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.35 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
 const fixRev=()=>K.forEach(k=>{if(!k.t&&/fatur/i.test(k.n)&&k.u!="$")k.u="$"});
 function load(s){try{let o=JSON.parse(s);if(!Array.isArray(o)){if(o.cfg)loadCfg(JSON.stringify(o.cfg));o=o.k||[]}o.forEach(o=>{if(o.id=="czs")return;const k=K.find(z=>z.id==o.id);if(k){k.v=o.v;k.m=o.m;if(o.x)k.x=o.x;if(o.dd)k.dd=o.dd;if(o.z)k.z=o.z;if(o.b!=null)k.b=o.b;if(o.md)k.md=o.md;if(o.mo)k.mo=o.mo;if(o.sl)k.sl=1;if(o.n&&k.id=='fat')k.n=o.n}else if(o.n&&o.a)K.push({...o,v:o.v||P([]),m:o.m||P([])})});fixRev()}catch(e){}}
 let lastSave=null;const svTxt=()=>lastSave?'Salvo às '+lastSave.toLocaleTimeString('pt-BR'):'Salvamento automático';
@@ -601,7 +624,7 @@ function chart(k,full,md){const s=series(k,md),R=[...Array(s.n).keys()],a=R.flat
   sun=md=='d'&&[0,6].includes(new Date(ANO,cur,i+1).getDay()),
   tt=(md=='d'?String(i+1).padStart(2,'0')+'/'+String(cur+1).padStart(2,'0'):MF[i])+(v!=null?' · '+fp(k,v):' · sem dado')+(m!=null?' · meta '+fp(k,m):''),
   lb=v!=null;
-  return `<div class="col${i==s.cu?' cur':''}${sun?' sun':''}" title="${tt}"><div class="plot">${v!=null?`<div class="bar ${s.S(i)}" style="height:${h}%"></div>`:sun?'':'<div class="stub"></div>'}${m!=null?`<div class="tick" style="bottom:${m/mx*100}%"></div>`:''}${lb?`<div class="vv${i==s.cu?' cv':''}" style="bottom:calc(${h}% + 4px)">${fl(k,v,md!='d'&&i==s.cu)}</div>`:''}</div><div class="mlb">${s.lb(i)}</div></div>`}).join('')+'</div>'}
+  return `<div class="col${i==s.cu?' cur':''}${sun?' sun':''}" title="${tt}"><div class="plot">${v!=null?`<div class="bar ${s.S(i)}" style="height:${h}%"></div>`:sun?'':'<div class="stub"></div>'}${m!=null?`<div class="tick" style="bottom:${m/mx*100}%"></div>`:''}${lb?`<div class="vv ${s.S(i)}${i==s.cu?' cv':''}" style="bottom:calc(${h}% + 4px)">${fl(k,v,md!='d'&&i==s.cu)}</div>`:''}</div><div class="mlb">${s.lb(i)}</div></div>`}).join('')+'</div>'}
 function cap(k,md){return `<div class="cap"><span>${md=='d'?'Diário · '+MF[cur]+(k.u=='$'?' · acumulado vs. meta acumulada':''):'Mensal · '+ANO}</span></div>`}
 const PL={ok:'Na meta',bad:'Fora da meta',na:'Sem dado',info:'Sem meta'};
 const rit=k=>{if(k.u!='$')return '';const t0=new Date();if(t0.getFullYear()!=ANO||t0.getMonth()!=cur)return '';const S=series(k,'d'),li=[...Array(S.n).keys()].filter(i=>S.V(i)!=null).pop();if(li==null)return '';const t=S.T(li),v=S.V(li);if(t==null)return '';return `<span class="chip ${v>=t-1e-9?'ok':'bad'}">Meta até ${li+1}/${String(cur+1).padStart(2,'0')}: ${fp(k,t)}</span>`};
@@ -630,7 +653,7 @@ function strip(){const V=vis().filter(k=>!k.t),w=V.filter(k=>dv(k,cur)!=null&&dm
 const EMPTY=()=>AK().length?'<div class="pan">Nenhum KPI selecionado. Abra “Personalizar” e escolha o que exibir.</div>':'<div class="pan"><b>Ainda sem dados em '+AREAS.find(a=>a[0]==area)[1]+'.</b><p class="mt">Abra “Atualizar” e envie a planilha desta aba. Os KPIs são criados automaticamente.</p></div>';
 const isFat=k=>!k.t&&k.u=='$';/* Faturamento: sempre sozinho numa página, em destaque */
 const W6=k=>k.t=='cz'||isFat(k)?6:k.t=='pir'?2:1;
-const paginate=V=>{if(matchMedia('(max-width:900px)').matches)return[V];const P=[[]],cap=innerHeight>=860?6:3,gr=k=>isFat(k)?3:!k.t?0:k.t=='cz'?2:1;let w=0,g0=null;V.forEach(k=>{const x=W6(k),g=gr(k);if((w+x>cap||(g0!=null&&g!=g0&&(g>0||g0==3)))&&P[P.length-1].length){P.push([]);w=0}g0=g;P[P.length-1].push(k);w+=x});return P};
+const paginate=V=>{if(matchMedia('(max-width:900px)').matches)return[V];const P=[[]],cap=innerHeight>=1300?6:3,gr=k=>isFat(k)?3:!k.t?0:k.t=='cz'?2:1;let w=0,g0=null;V.forEach(k=>{const x=W6(k),g=gr(k);if((w+x>cap||(g0!=null&&g!=g0&&(g>0||g0>0)))&&P[P.length-1].length){P.push([]);w=0}g0=g;P[P.length-1].push(k);w+=x});return P};
 let pg=0,auto=true,rotA=false,dragId=null,lastSw=0,lastDr=0;try{auto=localStorage.getItem(SK('kpi-auto'))!='0';rotA=localStorage.getItem(SK('kpi-rota'))=='1'}catch(e){}
 const pages=()=>Math.max(1,paginate(vis()).length);
 const pager=()=>{const np=pages();return `<div class="pg"><button data-pg="-1" aria-label="Página anterior">‹</button><b>${pg+1}/${np}</b><button data-pg="1" aria-label="Próxima página">›</button><select id="ts" title="Tempo de cada tela">${[10,15,20,30,45,60,90,120].map(n=>`<option value="${n}" ${n==tsec?'selected':''}>${n} s</option>`).join('')}</select><button id="au" class="${auto?'on':''}" title="Trocar de tela automaticamente">${auto?'⏸ Auto':'▶ Auto'}</button><button id="ra" class="${rotA?'on':''}" title="Ao terminar as telas desta área, passa para a próxima área (Oficina → Consultoria → …)">${rotA?'✓ ':''}Todas as áreas</button></div>`};
