@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quadro de Gestão Visual</title>
+<title>Painel de Gestão</title>
 <script>
 /* se o navegador bloquear o armazenamento, usa memória (vale até fechar a página) */
 window.__memStore=false;
@@ -46,8 +46,9 @@ header{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;padding:.55rem .
 .brand{display:flex;align-items:center;gap:.8rem;flex:1;min-width:250px}
 .mark{flex:none;width:clamp(40px,2.9vw,58px);aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--steel);color:var(--bg);position:relative;overflow:hidden}
 .mark img{display:block;width:100%;height:100%;object-fit:cover}
+.logos{flex:none;display:flex;align-items:center;gap:clamp(8px,.8vw,16px)}.logos img{display:block;height:clamp(15px,1.35vw,28px);width:auto}.logos img+img{height:clamp(22px,2vw,40px)}#h1{min-width:0}#ti{display:block;text-wrap:balance}[data-theme="dark"] .logos img{filter:invert(1)}
 .mark .i{width:52%;height:52%;margin-bottom:14%;stroke-width:2.4}
-h1{margin:0;font-family:var(--fc);font-weight:700;font-size:clamp(20px,1.85vw,38px);letter-spacing:.005em;line-height:1.02;cursor:text}
+h1{margin:0;font-family:var(--fc);font-weight:700;font-size:clamp(18px,1.6vw,34px);letter-spacing:.005em;line-height:1.08}
 h1 small{display:flex;align-items:center;gap:.5em;font-family:var(--f);font-size:max(12px,.42em);font-weight:500;color:var(--mu);margin-top:4px;letter-spacing:0}
 h1 small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent);animation:live 2.6s ease-in-out infinite}
 @keyframes live{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 0%,transparent)}}
@@ -232,7 +233,7 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-s
 @media (prefers-reduced-motion:reduce){.bar,.rv,#toast,h1 small::before,.pill.bad::before,.hb i{animation:none!important}}
 
 /* ---------- responsivo ---------- */
-@media (max-width:1500px){.views .lbl{display:none}.views button{padding:.45rem .6rem}}
+@media (max-width:2200px){.views .lbl{display:none}.views button{padding:.45rem .6rem}}
 @media (max-width:1200px){.lg{display:none}.wn{display:none}.who{padding:3px}}
 @media (max-width:900px){body{height:auto}main{overflow:visible}.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;flex:none;min-height:0}.c{min-height:440px}.c.w6{grid-column:auto;grid-row:auto}.cy{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.mm{min-height:230px}.pg{margin-left:0}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.brand{min-width:0}#btnpres .lbl{display:none}}
@@ -440,7 +441,7 @@ table.dtab{max-width:none}.dtab tr.cm td{background:color-mix(in srgb,var(--info
 </head>
 <body>
 <header>
- <div class="brand"><div class="mark"><img src="fh540.webp" alt="Volvo FH 540"></div><h1 id="h1"><span id="ti"></span><small id="su"></small></h1></div>
+ <div class="brand"><div class="logos"><img src="logo-flow.png" alt="Flow"><img src="logo-vps.png" alt="VPS Transforma"></div><h1 id="h1"><span id="ti"></span><small id="su"></small></h1></div>
  <div class="mn"><button id="pv" aria-label="Mês anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="mo" id="mo" type="button" title="Escolher o mês" aria-haspopup="true"></button><button id="nx" aria-label="Próximo mês"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
  <nav class="views" aria-label="Telas"><button data-t="painel" title="Painel TV"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="lbl">Painel TV</span></button><button data-t="detalhe" title="Detalhe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/></svg><span class="lbl">Detalhe</span></button><button data-t="atualizar" title="Atualizar dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="lbl">Atualizar</span></button><button data-t="config" title="Personalizar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl">Personalizar</span></button></nav>
  <nav class="acts"><span class="who" id="who"></span><button id="fs" class="ib" title="Tela cheia" aria-label="Tela cheia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button id="th" class="ib" title="Alternar tema claro/escuro" aria-label="Alternar tema"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><button id="btnpres" title="Tela cheia com troca automática, para TV"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="lbl">Apresentação</span></button></nav>
@@ -489,7 +490,7 @@ const KEY=SK('kpi-v2'),CK=SK('kpi-cfg'),snap=()=>JSON.stringify(K.map(k=>({id:k.
 let cfg={title:'Daily Kaizen – Oficina '+BR.name,sub:'Painel de indicadores (KPIs)',hidden:[],order:[],logo:"",logoH:4,logoBg:0,areasOff:[],areaNomes:{}};
 function loadCfg(s){try{const o=JSON.parse(s);if(o){if(typeof o.title=='string')cfg.title=o.title;if(typeof o.sub=='string')cfg.sub=o.sub;if(Array.isArray(o.hidden))cfg.hidden=o.hidden;if(Array.isArray(o.order))cfg.order=o.order;if(typeof o.logo=="string")cfg.logo=o.logo;if(+o.logoH)cfg.logoH=+o.logoH;cfg.logoBg=o.logoBg?1:0;if(Array.isArray(o.areasOff))cfg.areasOff=o.areasOff;if(o.areaNomes&&typeof o.areaNomes=='object')cfg.areaNomes=o.areaNomes}}catch(e){}}
 const saveCfg=()=>{try{localStorage.setItem(CK,JSON.stringify(cfg))}catch(e){}};
-const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.29 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Quadro de Gestão Visual';document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+AN+' '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
+const applyCfg=()=>{document.getElementById('ft').innerHTML=`<span>Linha tracejada amarela: meta. Colunas cinza: fim de semana. Arraste os cards para mudar a ordem.</span><span>Painel KPIs Daily Kaizen v3.30 · ${(()=>{const h=typeof ihist=='object'&&ihist[area];return h?'última importação: '+new Date(h.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'exibido em '+new Date().toLocaleDateString('pt-BR')})()}</span>`;const AN=(cfg.areaNomes||{})[area]||(area=='of'?'Oficina':AREAS.find(a=>a[0]==area)[1]),TT='Painel de Gestão '+(area=='ge'?'Líderes':AN);document.getElementById('ti').textContent=TT;document.getElementById('su').textContent=cfg.sub;document.title=TT+' – '+BR.name;const lg=document.getElementById("logo");if(cfg.logo){lg.src=cfg.logo;lg.hidden=false;lg.style.setProperty("--lh",(cfg.logoH||4)+"vw");lg.classList.toggle("bg",!!cfg.logoBg)}else{lg.hidden=true;lg.removeAttribute("src")}};
 const fixRev=()=>K.forEach(k=>{if(!k.t&&/fatur/i.test(k.n)&&k.u!="$")k.u="$"});
 function load(s){try{let o=JSON.parse(s);if(!Array.isArray(o)){if(o.cfg)loadCfg(JSON.stringify(o.cfg));o=o.k||[]}o.forEach(o=>{if(o.id=="czs")return;const k=K.find(z=>z.id==o.id);if(k){k.v=o.v;k.m=o.m;if(o.x)k.x=o.x;if(o.dd)k.dd=o.dd;if(o.z)k.z=o.z;if(o.b!=null)k.b=o.b;if(o.md)k.md=o.md;if(o.mo)k.mo=o.mo;if(o.sl)k.sl=1;if(o.n&&k.id=='fat')k.n=o.n}else if(o.n&&o.a)K.push({...o,v:o.v||P([]),m:o.m||P([])})});fixRev()}catch(e){}}
 let lastSave=null;const svTxt=()=>lastSave?'Salvo às '+lastSave.toLocaleTimeString('pt-BR'):'Salvamento automático';
